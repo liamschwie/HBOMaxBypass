@@ -1,6 +1,17 @@
-# HBOMaxBypass
+<p align="center">
+  <img src="icon.png" width="128" alt="HBOMaxBypass icon">
+</p>
 
-A jailbreak tweak to bypass the forced upgrade screen in the HBO Max app on older iOS versions.
+<h1 align="center">HBOMaxBypass</h1>
+
+<p align="center">A jailbreak tweak to bypass the forced upgrade screen in the HBO Max app on older iOS versions.</p>
+
+<p align="center">
+  <a href="https://github.com/liamschwie/HBOMaxBypass/releases"><img src="https://img.shields.io/github/v/release/liamschwie/HBOMaxBypass?include_prereleases&label=release&color=7c3aed" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/iOS-15.0%2B-7c3aed" alt="iOS 15.0+">
+  <img src="https://img.shields.io/badge/jailbreak-rootful%20%7C%20rootless%20%7C%20roothide-7c3aed" alt="Rootful, rootless and RootHide">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-7c3aed" alt="GPLv3"></a>
+</p>
 
 ## How It Works
 
@@ -27,21 +38,27 @@ The tweak should work with any older version of the app that can launch on your 
 
 ### From a .deb (Releases)
 
-1. Download the latest `.deb` from [Releases](../../releases)
-2. Transfer to your device and install with Filza or your package manager
-3. Respring
+1. Download the package for your jailbreak from [Releases](https://github.com/liamschwie/HBOMaxBypass/releases):
+
+   | Jailbreak | Package ends in |
+   | --- | --- |
+   | Rootless (Dopamine, palera1n) | `_iphoneos-arm64.deb` |
+   | RootHide (Dopamine RootHide, Relaxin) | `_iphoneos-arm64e.deb` |
+   | Rootful (unc0ver, checkra1n, palera1n rootful) | `_iphoneos-arm.deb` |
+
+2. Install it with Sileo, Zebra, or Filza.
+3. Fully close and reopen HBO Max.
 
 ### Building from source
 
-Requires [Theos](https://theos.dev/docs/installation).
+Requires [Theos](https://theos.dev/docs/installation). RootHide packages also need [RootHide Theos](https://github.com/roothide/theos).
 
 ```bash
 git clone https://github.com/liamschwie/HBOMaxBypass.git
 cd HBOMaxBypass
-make package
+make package FINALPACKAGE=1    # rootless package in packages/
+./scripts/build-release.sh     # rootful, rootless and RootHide packages in packages/
 ```
-
-The `.deb` will be in the `packages/` directory. The default build targets **rootless** jailbreaks (Dopamine, palera1n). For rootful jailbreaks, remove the `THEOS_PACKAGE_SCHEME = rootless` line from the Makefile.
 
 ## Technical Details
 
@@ -53,9 +70,12 @@ The tweak hooks two things:
 
 ## Requirements
 
-- Jailbroken iOS device
-- A compatible version of the HBO Max app installed via `ideviceinstaller` or the App Store
+- Jailbroken iOS 15.0 or later (rootful, rootless, or RootHide)
+- A tweak injection platform such as ElleKit, Substitute, or Substrate
+- A compatible version of the HBO Max app, installed with `ideviceinstaller` or the App Store
 
 ## License
 
 This project is made available under the [GNU GPLv3](LICENSE).
+
+<sub>Made by [liamschwie](https://github.com/liamschwie) · [More tweaks](https://github.com/search?q=user%3Aliamschwie+topic%3Ajailbreak-tweak&type=repositories)</sub>

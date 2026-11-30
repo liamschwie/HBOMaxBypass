@@ -1,9 +1,13 @@
-Package: com.liam.hbomaxbypass
-Name: HBO Max Force Upgrade Bypass
-Depends: mobilesubstrate
-Version: 1.0.0
-Architecture: iphoneos-arm64
-Description: Bypasses the HBO Max force upgrade screen on older iOS versions by modifying the feature flags API response and spoofing iOS version to 16.4.
-Maintainer: Liam
-Author: Liam
+Package: com.liamschwie.hbomaxbypass
+Name: HBOMaxBypass
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Bypasses the forced upgrade screen in the HBO Max app on older iOS versions.
+Maintainer: liamschwie
+Author: liamschwie
 Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
+Conflicts: com.liam.hbomaxbypass
+Replaces: com.liam.hbomaxbypass
+Icon: https://raw.githubusercontent.com/liamschwie/HBOMaxBypass/main/icon.png
+Homepage: https://github.com/liamschwie/HBOMaxBypass
